@@ -1,0 +1,147 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─── Core ───────────────────────────────────────────────
+
+model Organisation {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users      User[]
+  staff      Staff[]
+  departments Department[]
+  projects   Project[]
+}
+
+model User {
+  id           String  @id @default(cuid())
+  name         String
+  email        String  @unique
+  passwordHash String  @map("password_hash")
+  orgId        String  @map("org_id")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  org Organisation @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId])
+  @@map("users")
+}
+
+// ─── Org structure ─────────────────────────────────────
+
+model Department {
+  id          String  @id @default(cuid())
+  orgId       String  @map("org_id")
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  org   Organisation @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  staff Staff[]
+
+  @@unique([orgId, name])          // no duplicate dept names per org
+  @@index([orgId])
+  @@map("departments")
+}
+
+model Staff {
+  id           String   @id @default(cuid())
+  orgId        String   @map("org_id")
+  departmentId String?  @map("department_id")
+  name         String
+  email        String
+  role         String                         // job title, e.g. "Backend Dev"
+  phone        String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  org        Organisation  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  department Department?   @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  projects   ProjectStaff[]
+
+  @@unique([orgId, email])         // staff email unique within org (NOT global —
+                                   // they have no login account in v1)
+  @@index([orgId])
+  @@index([departmentId])
+  @@map("staff")
+}
+
+// ─── Projects & Phases ─────────────────────────────────
+
+enum ProjectStatus {
+  PLANNED
+  IN_PROGRESS
+  ON_HOLD
+  COMPLETED
+}
+
+enum PhaseStatus {
+  NOT_STARTED
+  IN_PROGRESS
+  COMPLETED
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  orgId       String        @map("org_id")
+  name        String
+  description String?
+  status      ProjectStatus @default(PLANNED)
+  startDate   DateTime?     @map("start_date")
+  endDate     DateTime?     @map("end_date")
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  org    Organisation  @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  phases Phase[]
+  staff  ProjectStaff[]
+
+  @@index([orgId, status])
+  @@map("projects")
+}
+
+model ProjectStaff {
+  projectId String @map("project_id")
+  staffId   String @map("staff_id")
+  assignedAt DateTime @default(now())
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  staff   Staff   @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, staffId])
+  @@index([staffId])
+  @@map("project_staff")
+}
+
+model Phase {
+  id          String      @id @default(cuid())
+  projectId   String      @map("project_id")
+  name        String
+  description String?
+  status      PhaseStatus @default(NOT_STARTED)
+  orderIndex  Int         @default(0) @map("order_index")  // manual ordering
+  startDate   DateTime?   @map("start_date")
+  endDate     DateTime?   @map("end_date")
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, orderIndex])
+  @@map("phases")
+}
