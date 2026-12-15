@@ -2,7 +2,11 @@ import type { NextAuthConfig } from "next-auth";
 
 export const authConfig = {
   providers: [],
-  session: { strategy: "jwt" },
+  session: {
+    strategy: "jwt",
+    // Keep stolen browser sessions short-lived. Auth.js refreshes active sessions.
+    maxAge: 60 * 60 * 12,
+  },
   pages: { signIn: "/login" },
   callbacks: {
     jwt({ token, user }) {

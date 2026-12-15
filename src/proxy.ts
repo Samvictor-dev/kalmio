@@ -6,13 +6,14 @@ const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
   const isLoggedIn = !!req.auth;
-  const isAuthPage =
-    req.nextUrl.pathname.startsWith("/login") ||
-    req.nextUrl.pathname.startsWith("/signup");
+  const isAuthPage = ["/login", "/signup"].includes(req.nextUrl.pathname);
   const isLandingPage = req.nextUrl.pathname === "/";
 
   if (!isLoggedIn && !isAuthPage && !isLandingPage) {
-    return NextResponse.redirect(new URL("/login", req.nextUrl));
+    const callbackUrl = `${req.nextUrl.pathname}${req.nextUrl.search}`;
+    const loginUrl = new URL("/login", req.nextUrl);
+    loginUrl.searchParams.set("callbackUrl", callbackUrl);
+    return NextResponse.redirect(loginUrl);
   }
   if (isLoggedIn && isAuthPage) {
     return NextResponse.redirect(new URL("/dashboard", req.nextUrl));

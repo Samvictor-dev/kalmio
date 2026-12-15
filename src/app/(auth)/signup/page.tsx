@@ -40,7 +40,7 @@ export default function SignupPage() {
             <input {...register("organisation")} className={inputCls} placeholder="Acme Inc." />
           </Field>
           <Field label="Password" error={errors.password?.message}>
-            <input {...register("password")} type="password" className={inputCls} placeholder="Min. 8 characters" />
+            <input {...register("password")} type="password" autoComplete="new-password" className={inputCls} placeholder="At least 12 characters" />
           </Field>
 
           {error && <p className="text-sm text-red-600">{error}</p>}

@@ -28,9 +28,25 @@ export default function LoginPage() {
           onSubmit={handleSubmit((data) =>
             startTransition(async () => {
               setError(null);
-              const res = await signIn("credentials", { ...data, redirect: false });
-              if (res?.error) setError("Invalid email or password");
-              else router.push("/dashboard");
+              try {
+                const res = await signIn("credentials", { ...data, redirect: false });
+                if (res?.error) {
+                  setError("Invalid email or password");
+                  return;
+                }
+
+                const requested = new URLSearchParams(window.location.search).get("callbackUrl");
+                const destination =
+                  requested?.startsWith("/") &&
+                  !requested.startsWith("//") &&
+                  !requested.includes("\\")
+                    ? requested
+                    : "/dashboard";
+                router.replace(destination);
+                router.refresh();
+              } catch {
+                setError("We couldn’t log you in. Please try again.");
+              }
             })
           )}
         >
@@ -41,7 +57,7 @@ export default function LoginPage() {
           </label>
           <label className="block">
             <span className="mb-1 block text-sm font-medium">Password</span>
-            <input {...register("password")} type="password" className={inputCls} />
+            <input {...register("password")} type="password" autoComplete="current-password" className={inputCls} />
             {errors.password && <span className="mt-1 block text-xs text-red-600">{errors.password.message}</span>}
           </label>
 
