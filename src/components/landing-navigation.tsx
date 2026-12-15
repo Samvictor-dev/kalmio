@@ -35,7 +35,7 @@ export function LandingNavigation() {
           <ThemeToggle />
           <Link
             href="#features"
-            className="hidden text-sm font-medium text-[#68736d] transition hover:text-[#18241f] sm:inline"
+            className="hidden text-sm font-medium text-muted-foreground transition hover:text-foreground sm:inline"
           >
             What you can manage
           </Link>

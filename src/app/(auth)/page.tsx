@@ -1,21 +1,31 @@
 import Link from "next/link";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Building03Icon,
+  Calendar01Icon,
+  CheckmarkCircle02Icon,
+  FolderLibraryIcon,
+  Target01Icon,
+  UserGroupIcon,
+  WorkflowCircle01Icon,
+} from "@hugeicons/core-free-icons";
 import { LandingNavigation } from "@/components/landing-navigation";
 
 const features = [
   {
-    number: "01",
+    icon: FolderLibraryIcon,
     title: "Projects with a clear path",
     description:
       "Keep every project and its phases visible, so the next step is always easy to find.",
   },
   {
-    number: "02",
+    icon: UserGroupIcon,
     title: "People in the right place",
     description:
       "Bring your staff records together and see how your teams are organised.",
   },
   {
-    number: "03",
+    icon: Building03Icon,
     title: "A structure that makes sense",
     description:
       "Create departments that reflect how your organisation actually works.",
@@ -26,7 +36,7 @@ export default function LandingPage() {
   return (
     <>
       <LandingNavigation />
-      <main className="landing-page min-h-screen overflow-x-clip bg-[#faf9f6] text-[#18241f]">
+      <main className="landing-page min-h-screen overflow-x-clip bg-background text-foreground">
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-12 sm:px-10 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_0.95fr] lg:gap-16 lg:px-12 lg:pb-32 lg:pt-24">
         <div className="relative z-10">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dce6df] bg-white/70 px-3.5 py-2 text-xs font-semibold tracking-wide text-[#37644f]">
@@ -45,7 +55,7 @@ export default function LandingPage() {
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               href="/signup"
-              className="inline-flex items-center gap-3 rounded-full bg-[#183d32] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(24,61,50,0.16)] transition hover:-translate-y-0.5 hover:bg-[#245543]"
+              className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(24,61,50,0.16)] transition hover:-translate-y-0.5 hover:bg-primary/90"
             >
               Create your workspace
               <span aria-hidden="true">→</span>
@@ -117,12 +127,12 @@ export default function LandingPage() {
                 ))}
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between rounded-2xl bg-[#183d32] px-4 py-3.5 text-white sm:px-5">
+            <div className="mt-3 flex items-center justify-between rounded-2xl bg-primary px-4 py-3.5 text-primary-foreground sm:px-5">
               <div>
-                <p className="text-xs font-medium text-white/65">A good week starts here</p>
+                <p className="text-xs font-medium text-primary-foreground/70">A good week starts here</p>
                 <p className="mt-0.5 text-sm font-semibold">Everything in its place.</p>
               </div>
-              <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-white/10">↗</span>
+              <span aria-hidden="true" className="flex size-8 items-center justify-center rounded-full bg-primary-foreground/10">↗</span>
             </div>
           </div>
           <div className="absolute -right-3 top-1/4 hidden items-center gap-2 rounded-2xl border border-[#e9ebe5] bg-white px-4 py-3 shadow-lg sm:flex">
@@ -148,9 +158,11 @@ export default function LandingPage() {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             {features.map((feature) => (
-              <article key={feature.number} className="rounded-2xl border border-[#e9eae4] bg-white p-6 sm:p-7">
-                <p className="text-xs font-semibold tracking-widest text-[#9aa39a]">{feature.number}</p>
-                <h3 className="mt-8 text-lg font-semibold tracking-tight">{feature.title}</h3>
+              <article key={feature.title} className="rounded-2xl border border-[#e9eae4] bg-white p-6 sm:p-7">
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-[#e9f0e7] text-[#315d48]">
+                  <HugeiconsIcon icon={feature.icon} size={23} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <h3 className="mt-7 text-lg font-semibold tracking-tight">{feature.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#77817a]">{feature.description}</p>
               </article>
             ))}
@@ -158,9 +170,89 @@ export default function LandingPage() {
         </div>
       </section>
 
+      <section id="how-it-works" className="bg-background">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-24 lg:px-12">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">A simpler rhythm</p>
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">From first plan to finished work.</h2>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
+              Give everyone a shared view of what matters, who is involved, and what comes next.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-4 md:grid-cols-3">
+            {[
+              { icon: Calendar01Icon, title: "Set a clear direction", text: "Gather your projects, goals, and timelines in one place." },
+              { icon: UserGroupIcon, title: "Bring people together", text: "Connect your team and departments to the work they support." },
+              { icon: CheckmarkCircle02Icon, title: "Keep progress visible", text: "Break projects into phases and make the next step easy to spot." },
+            ].map((step) => (
+              <article key={step.title} className="rounded-3xl border border-border bg-card p-6 sm:p-7">
+                <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-primary">
+                  <HugeiconsIcon icon={step.icon} size={23} strokeWidth={1.7} aria-hidden="true" />
+                </span>
+                <h3 className="mt-6 text-lg font-semibold tracking-tight">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">{step.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-card/60">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
+          <div className="max-w-xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">A workspace for real people</p>
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">Good work feels better when everyone is in sync.</h2>
+            <p className="mt-5 text-sm leading-7 text-muted-foreground sm:text-base">
+              Kalmio gives teams a calm place to plan together, share responsibility, and celebrate steady progress.
+            </p>
+            <ul className="mt-7 space-y-3">
+              {["Know what is moving and what needs attention", "See the people and departments behind each project", "Keep plans simple enough for everyone to follow"].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm text-foreground">
+                  <HugeiconsIcon icon={CheckmarkCircle02Icon} size={19} strokeWidth={1.8} aria-hidden="true" className="mt-0.5 shrink-0 text-primary" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <Link href="/signup" className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">
+              Bring your team together
+              <HugeiconsIcon icon={WorkflowCircle01Icon} size={18} aria-hidden="true" />
+            </Link>
+          </div>
+          <div
+            role="img"
+            aria-label="Teammates sharing ideas around a table"
+            className="relative min-h-[340px] overflow-hidden rounded-[2rem] bg-secondary bg-cover bg-center sm:min-h-[440px]"
+            style={{ backgroundImage: "url('/people-collaborating.webp')" }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+            <div className="absolute bottom-5 left-5 rounded-2xl border border-white/20 bg-white/90 px-4 py-3 shadow-lg backdrop-blur sm:bottom-6 sm:left-6">
+              <p className="text-xs font-semibold text-[#183d32]">Better, together</p>
+              <p className="mt-0.5 text-[11px] text-[#68736d]">One team, one shared direction.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 rounded-[2rem] bg-primary px-7 py-9 text-primary-foreground sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:px-14">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-75">Start with a clearer view</p>
+            <h2 className="mt-3 text-3xl font-medium tracking-[-0.04em] sm:text-4xl">Make room for your team’s best work.</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 opacity-80">Bring your projects, people, and plans into one calm workspace.</p>
+          </div>
+          <Link href="/signup" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#183d32] transition hover:bg-white/90">
+            Create your workspace
+            <HugeiconsIcon icon={Target01Icon} size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <footer className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-[#8b948d] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
         <Link href="/" className="font-semibold tracking-tight text-[#526258]">kalmio</Link>
         <p>Thoughtful project management for teams that care about the details.</p>
+        <a href="https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg" className="transition hover:text-foreground">
+          Photo by Annie Spratt / Unsplash
+        </a>
       </footer>
       </main>
     </>

@@ -156,22 +156,22 @@
 .dark .hover\:bg-neutral-100:hover { background-color: var(--accent); }
 .dark .hover\:bg-neutral-800:hover { background-color: color-mix(in oklab, var(--primary) 88%, black); }
 .dark .hover\:text-neutral-900:hover { color: var(--foreground); }
+.dark .bg-emerald-50 { background-color: oklch(0.3 0.055 160); }
+.dark .text-emerald-700 { color: oklch(0.78 0.1 155); }
+.dark .bg-blue-50 { background-color: oklch(0.3 0.055 245); }
+.dark .text-blue-700 { color: oklch(0.79 0.09 240); }
+.dark .bg-amber-50 { background-color: oklch(0.32 0.055 75); }
+.dark .text-amber-700 { color: oklch(0.83 0.11 85); }
+.dark .text-red-600 { color: var(--destructive); }
 .dark .landing-page { background: var(--background); color: var(--foreground); }
 .dark .landing-page .bg-white,
 .dark .landing-page .bg-white\/70,
-.dark .landing-page .bg-white\/60 { background-color: var(--card); }
-.dark .landing-page .border-\[\#dce6df\],
-.dark .landing-page .border-\[\#e7e8e1\],
-.dark .landing-page .border-\[\#eff0eb\],
-.dark .landing-page .border-\[\#e9eae4\],
-.dark .landing-page .border-\[\#e9e9e2\] { border-color: var(--border); }
-.dark .landing-page .text-\[\#18241f\] { color: var(--foreground); }
-.dark .landing-page .text-\[\#68736d\],
-.dark .landing-page .text-\[\#77817a\],
-.dark .landing-page .text-\[\#838b85\],
-.dark .landing-page .text-\[\#818a81\],
-.dark .landing-page .text-\[\#8a938c\],
-.dark .landing-page .text-\[\#929a93\] { color: var(--muted-foreground); }
+.dark .landing-page .bg-white\/60,
+.dark .landing-page .bg-white\/90 { background-color: var(--card); }
+.dark .landing-page [class*="bg-[#"] { background-color: var(--muted); }
+.dark .landing-page [class*="text-[#"] { color: var(--muted-foreground); }
+.dark .landing-page [class*="border-[#"] { border-color: var(--border); }
+.dark .landing-page .text-\[\#183d32\] { color: var(--primary); }
 .dark .landing-page #features { background-color: color-mix(in oklab, var(--card) 72%, transparent); }
 
 button, a, input, select, textarea {
