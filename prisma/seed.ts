@@ -26,7 +26,7 @@ async function main() {
         create: {
           name: "Demo Admin",
           email: "demo@kalmio.app",
-          passwordHash: await argon2.hash("password123"),
+          passwordHash: await argon2.hash("password1234"),
         },
       },
       departments: {

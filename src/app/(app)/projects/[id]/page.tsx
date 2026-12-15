@@ -7,6 +7,8 @@ import { ProjectForm } from "../project-form";
 import { AssignStaff } from "./assign-staff";
 import { PhaseForm } from "./phase-form";
 
+export const instant = false;
+
 const projectStatus = {
   PLANNED: "Planned",
   IN_PROGRESS: "In progress",

@@ -2,6 +2,8 @@ import { listDepartments } from "@/server/services/departments";
 import { getSessionOrRedirect } from "@/server/session";
 import { DepartmentForm } from "./department-form";
 
+export const instant = false;
+
 export default async function DepartmentsPage() {
   const { orgId } = await getSessionOrRedirect();
   const departments = await listDepartments(orgId);

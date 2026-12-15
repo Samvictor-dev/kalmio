@@ -1,8 +1,12 @@
 // src/app/(app)/layout.tsx
+import { Suspense } from "react";
 import { getSessionOrRedirect } from "@/server/session";
 import { signOut } from "@/server/auth";
 import Link from "next/link";
 import { Toaster } from "sonner";
+
+// This protected segment performs request-time session checks and may redirect.
+export const instant = false;
 
 const nav = [
   { href: "/dashboard", label: "Dashboard" },
@@ -11,7 +15,15 @@ const nav = [
   { href: "/departments", label: "Departments" },
 ];
 
-export default async function AppLayout({ children }: { children: React.ReactNode }) {
+export default function AppLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <Suspense fallback={<AppLoading />}>
+      <AuthenticatedAppLayout>{children}</AuthenticatedAppLayout>
+    </Suspense>
+  );
+}
+
+async function AuthenticatedAppLayout({ children }: { children: React.ReactNode }) {
   const { user } = await getSessionOrRedirect();
 
   return (
@@ -43,6 +55,14 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       </aside>
       <main className="flex-1 p-8">{children}</main>
       <Toaster richColors position="top-right" />
+    </div>
+  );
+}
+
+function AppLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-neutral-50">
+      <p className="text-sm text-neutral-500">Loading your workspace…</p>
     </div>
   );
 }

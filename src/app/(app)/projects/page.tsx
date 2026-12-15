@@ -3,6 +3,8 @@ import { getSessionOrRedirect } from "@/server/session";
 import { listProjects } from "@/server/services/projects";
 import { ProjectForm } from "./project-form";
 
+export const instant = false;
+
 const statusLabel = {
   PLANNED: "Planned",
   IN_PROGRESS: "In progress",

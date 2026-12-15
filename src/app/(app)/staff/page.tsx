@@ -1,6 +1,8 @@
 import { listStaff } from "@/server/services/staff";
 import { listDepartments } from "@/server/services/departments";
 import { getSessionOrRedirect } from "@/server/session";
+
+export const instant = false;
 import { StaffForm } from "./staff-form";
 
 export default async function StaffPage({

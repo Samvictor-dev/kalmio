@@ -1,5 +1,7 @@
 import { prisma } from "@/server/db";
 import { getSessionOrRedirect } from "@/server/session";
+
+export const instant = false;
 import Link from "next/link";
 
 export default async function DashboardPage() {
