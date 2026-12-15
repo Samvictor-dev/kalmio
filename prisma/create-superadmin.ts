@@ -4,12 +4,18 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import pg from "pg";
 import argon2 from "argon2";
 
-const name = process.env.SUPERADMIN_NAME?.trim();
-const email = process.env.SUPERADMIN_EMAIL?.trim().toLowerCase();
-const password = process.env.SUPERADMIN_PASSWORD;
+function requiredEnv(name: string): string {
+  const value = process.env[name];
+  if (!value?.trim()) throw new Error(`Set ${name} before creating a superadmin.`);
+  return value;
+}
 
-if (!name || !email || !password || password.length < 12) {
-  throw new Error("Set SUPERADMIN_NAME, SUPERADMIN_EMAIL, and SUPERADMIN_PASSWORD (12+ characters).");
+const name = requiredEnv("SUPERADMIN_NAME").trim();
+const email = requiredEnv("SUPERADMIN_EMAIL").trim().toLowerCase();
+const password = requiredEnv("SUPERADMIN_PASSWORD");
+
+if (password.length < 12) {
+  throw new Error("SUPERADMIN_PASSWORD must be at least 12 characters.");
 }
 
 const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
