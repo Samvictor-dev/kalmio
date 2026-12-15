@@ -68,7 +68,7 @@ export function ProjectForm({ existing }: { existing?: ExistingProject }) {
   return <>
     <button type="button" onClick={() => setOpen(true)} className={editing
       ? "text-sm text-neutral-500 underline hover:text-neutral-900"
-      : "rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800"}>
+      : "rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90"}>
       {editing ? "Edit project" : "New project"}
     </button>
     {open && <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !pending) setOpen(false); }}>
@@ -101,7 +101,7 @@ export function ProjectForm({ existing }: { existing?: ExistingProject }) {
           <div className="flex items-center justify-end gap-2 pt-2">
             {editing && <button type="button" disabled={pending} onClick={remove} className="mr-auto text-sm font-medium text-red-600">Delete project</button>}
             <button type="button" disabled={pending} onClick={() => setOpen(false)} className="rounded-lg px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-100">Cancel</button>
-            <button disabled={pending} className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white disabled:opacity-60">{pending ? "Saving…" : editing ? "Save changes" : "Create project"}</button>
+            <button disabled={pending} className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-60">{pending ? "Saving…" : editing ? "Save changes" : "Create project"}</button>
           </div>
         </form>
       </div>

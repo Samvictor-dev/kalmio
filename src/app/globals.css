@@ -55,8 +55,8 @@
   --card-foreground: oklch(0.24 0.025 165);
   --popover: oklch(0.998 0.003 95);
   --popover-foreground: oklch(0.24 0.025 165);
-  --primary: oklch(0.39 0.075 163);
-  --primary-foreground: oklch(0.985 0.008 95);
+  --primary: #183d32;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.94 0.018 150);
   --secondary-foreground: oklch(0.31 0.045 160);
   --muted: oklch(0.95 0.012 145);
@@ -75,8 +75,8 @@
   --radius: 0.8rem;
   --sidebar: oklch(0.96 0.012 145);
   --sidebar-foreground: oklch(0.28 0.03 160);
-  --sidebar-primary: oklch(0.39 0.075 163);
-  --sidebar-primary-foreground: oklch(0.985 0.008 95);
+  --sidebar-primary: #183d32;
+  --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: oklch(0.92 0.035 145);
   --sidebar-accent-foreground: oklch(0.3 0.055 160);
   --sidebar-border: oklch(0.89 0.018 145);

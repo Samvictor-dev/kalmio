@@ -2,12 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  Building03Icon,
+  DashboardSquare01Icon,
+  Folder01Icon,
+  UserGroupIcon,
+} from "@hugeicons/core-free-icons";
 
 const links = [
-  { href: "/dashboard", label: "Overview", icon: "O" },
-  { href: "/projects", label: "Projects", icon: "P" },
-  { href: "/staff", label: "Team", icon: "T" },
-  { href: "/departments", label: "Departments", icon: "D" },
+  { href: "/dashboard", label: "Overview", icon: DashboardSquare01Icon },
+  { href: "/projects", label: "Projects", icon: Folder01Icon },
+  { href: "/staff", label: "Team", icon: UserGroupIcon },
+  { href: "/departments", label: "Departments", icon: Building03Icon },
 ];
 
 export function AppNavigation({ mobile = false }: { mobile?: boolean }) {
@@ -24,7 +31,13 @@ export function AppNavigation({ mobile = false }: { mobile?: boolean }) {
             aria-current={active ? "page" : undefined}
             className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${mobile ? "shrink-0 px-3 py-2" : ""} ${active ? "bg-accent text-accent-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground"}`}
           >
-            <span aria-hidden="true" className="flex size-6 items-center justify-center rounded-md bg-card/70 text-[10px] font-semibold opacity-85">{icon}</span>
+            <HugeiconsIcon
+              icon={icon}
+              size={20}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              className="shrink-0 opacity-85"
+            />
             {label}
           </Link>
         );

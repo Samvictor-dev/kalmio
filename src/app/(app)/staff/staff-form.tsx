@@ -36,7 +36,7 @@ export function StaffForm({ departments, existing }: { departments: Dept[]; exis
         <button onClick={() => setOpen(true)} className="text-sm text-neutral-500 underline hover:text-neutral-900">Edit</button>
       ) : (
         <button onClick={() => setOpen(true)}
-          className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-800">
+          className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90">
           Add staff
         </button>
       )}
@@ -96,7 +96,7 @@ export function StaffForm({ departments, existing }: { departments: Dept[]; exis
                   Cancel
                 </button>
                 <button disabled={pending}
-                  className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-60">
+                  className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60">
                   {pending ? "Saving…" : isEdit ? "Save changes" : "Add"}
                 </button>
               </div>

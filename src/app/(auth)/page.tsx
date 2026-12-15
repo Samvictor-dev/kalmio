@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const features = [
   {
@@ -32,6 +33,7 @@ export default function LandingPage() {
           <span className="text-xl font-semibold tracking-tight">kalmio</span>
         </Link>
         <nav className="flex items-center gap-3 sm:gap-8" aria-label="Main navigation">
+          <ThemeToggle />
           <Link
             href="#features"
             className="hidden text-sm font-medium text-[#68736d] transition hover:text-[#18241f] sm:inline"

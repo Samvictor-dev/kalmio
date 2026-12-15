@@ -7,6 +7,7 @@ import { signIn } from "next-auth/react";
 import { useTransition, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 
 export default function LoginPage() {
@@ -19,6 +20,9 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
+      <div className="fixed right-5 top-5 z-50">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
         <p className="mt-1 text-sm text-neutral-500">Log in to your Kalmio workspace.</p>
@@ -65,7 +69,7 @@ export default function LoginPage() {
 
           <button
             disabled={pending}
-            className="w-full rounded-lg bg-neutral-900 py-2.5 text-sm font-medium text-white transition hover:bg-neutral-800 disabled:opacity-60"
+            className="w-full rounded-lg bg-primary py-2.5 text-sm font-medium text-primary-foreground transition hover:bg-primary/90 disabled:opacity-60"
           >
             {pending ? "Logging in…" : "Log in"}
           </button>
