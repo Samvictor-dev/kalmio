@@ -29,7 +29,7 @@ export default function LoginPage() {
             startTransition(async () => {
               setError(null);
               try {
-                const res = await signIn("credentials", { ...data, redirect: false });
+                const res = await signIn("user-credentials", { ...data, redirect: false });
                 if (res?.error) {
                   setError("Invalid email or password");
                   return;

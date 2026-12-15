@@ -3,14 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { prisma } from "@/server/db";
-import { requireOrg } from "@/server/session";
+import { requireOwner } from "@/server/session";
 import * as service from "@/server/services/departments";
 import { departmentSchema } from "@/lib/validations/department";
 import type { ActionResult } from "./auth-actions";
 
 export async function createDepartment(input: unknown): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     const data = departmentSchema.parse(input);
     await service.createDepartment(orgId, data);
     revalidatePath("/departments");
@@ -33,7 +33,7 @@ export async function updateDepartment(
   input: unknown,
 ): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     const data = departmentSchema.parse(input);
     await service.updateDepartment(orgId, id, data);
     revalidatePath("/departments");
@@ -48,7 +48,7 @@ export async function updateDepartment(
 
 export async function deleteDepartment(id: string): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.deleteDepartment(orgId, id);
     revalidatePath("/departments");
     return { ok: true, data: null };

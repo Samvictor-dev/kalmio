@@ -51,7 +51,7 @@ export async function signup(input: unknown): Promise<ActionResult> {
   }
 
   try {
-    await signIn("credentials", { email, password, redirect: false });
+    await signIn("user-credentials", { email, password, redirect: false });
   } catch (e) {
     if (e instanceof AuthError)
       return {

@@ -26,12 +26,18 @@ model Organisation {
   projects   Project[]
 }
 
+enum UserRole {
+  OWNER
+  MEMBER
+}
+
 model User {
   id           String  @id @default(cuid())
   name         String
   email        String  @unique
   passwordHash String  @map("password_hash")
   orgId        String  @map("org_id")
+  role         UserRole @default(OWNER)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
@@ -39,6 +45,18 @@ model User {
 
   @@index([orgId])
   @@map("users")
+}
+
+// Platform operators are intentionally stored separately from organisation users.
+model SuperAdmin {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique
+  passwordHash String   @map("password_hash")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("super_admins")
 }
 
 // ─── Org structure ─────────────────────────────────────

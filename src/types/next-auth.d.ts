@@ -5,7 +5,9 @@ declare module "next-auth" {
   interface Session {
     user: {
       id: string;
-      orgId: string;
+      orgId?: string;
+      role?: "OWNER" | "MEMBER";
+      principalType: "user" | "superadmin";
     } & DefaultSession["user"];
   }
 }
@@ -14,5 +16,7 @@ declare module "next-auth/jwt" {
   interface JWT {
     userId?: string;
     orgId?: string;
+    role?: "OWNER" | "MEMBER";
+    principalType?: "user" | "superadmin";
   }
 }

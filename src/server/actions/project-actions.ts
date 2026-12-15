@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireOrg } from "@/server/session";
+import { requireOwner } from "@/server/session";
 import * as service from "@/server/services/projects";
 import { projectSchema, phaseSchema } from "@/lib/validations/project";
 import type { ActionResult } from "./auth-actions";
@@ -18,7 +18,7 @@ function err(e: unknown): string {
 // ─── Projects ───
 export async function createProject(input: unknown): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.createProject(orgId, projectSchema.parse(input));
     revalidatePath("/projects");
     return { ok: true, data: null };
@@ -32,7 +32,7 @@ export async function updateProject(
   input: unknown,
 ): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.updateProject(orgId, id, projectSchema.parse(input));
     revalidatePath("/projects");
     revalidatePath(`/projects/${id}`);
@@ -44,7 +44,7 @@ export async function updateProject(
 
 export async function deleteProject(id: string): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.deleteProject(orgId, id);
     revalidatePath("/projects");
     return { ok: true, data: null };
@@ -59,7 +59,7 @@ export async function createPhase(
   input: unknown,
 ): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.createPhase(orgId, projectId, phaseSchema.parse(input));
     revalidatePath(`/projects/${projectId}`);
     return { ok: true, data: null };
@@ -74,7 +74,7 @@ export async function updatePhase(
   input: unknown,
 ): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.updatePhase(orgId, phaseId, phaseSchema.parse(input));
     revalidatePath(`/projects/${projectId}`);
     return { ok: true, data: null };
@@ -88,7 +88,7 @@ export async function deletePhase(
   projectId: string,
 ): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.deletePhase(orgId, phaseId);
     revalidatePath(`/projects/${projectId}`);
     return { ok: true, data: null };
@@ -102,7 +102,7 @@ export async function assignStaff(
   staffIds: string[],
 ): Promise<ActionResult> {
   try {
-    const { orgId } = await requireOrg();
+    const { orgId } = await requireOwner();
     await service.assignStaff(orgId, projectId, staffIds);
     revalidatePath(`/projects/${projectId}`);
     return { ok: true, data: null };

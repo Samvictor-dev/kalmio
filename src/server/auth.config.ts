@@ -12,13 +12,22 @@ export const authConfig = {
     jwt({ token, user }) {
       if (user) {
         token.userId = user.id;
-        token.orgId = (user as { orgId: string }).orgId;
+        const principal = user as {
+          orgId?: string;
+          role?: "OWNER" | "MEMBER";
+          principalType?: "user" | "superadmin";
+        };
+        token.orgId = principal.orgId;
+        token.role = principal.role;
+        token.principalType = principal.principalType ?? "user";
       }
       return token;
     },
     session({ session, token }) {
       session.user.id = token.userId as string;
-      session.user.orgId = token.orgId as string;
+      session.user.orgId = token.orgId;
+      session.user.role = token.role;
+      session.user.principalType = token.principalType ?? "user";
       return session;
     },
   },
