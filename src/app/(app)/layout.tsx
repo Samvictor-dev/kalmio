@@ -2,18 +2,12 @@
 import { Suspense } from "react";
 import { getSessionOrRedirect } from "@/server/session";
 import { signOut } from "@/server/auth";
-import Link from "next/link";
 import { Toaster } from "sonner";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { AppNavigation } from "@/components/app-navigation";
 
 // This protected segment performs request-time session checks and may redirect.
 export const instant = false;
-
-const nav = [
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/projects", label: "Projects" },
-  { href: "/staff", label: "Staff" },
-  { href: "/departments", label: "Departments" },
-];
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -27,33 +21,50 @@ async function AuthenticatedAppLayout({ children }: { children: React.ReactNode 
   const { user } = await getSessionOrRedirect();
 
   return (
-    <div className="flex min-h-screen bg-neutral-50">
-      <aside className="flex w-60 flex-col border-r border-neutral-200 bg-white">
-        <div className="flex h-14 items-center border-b border-neutral-200 px-5">
-          <span className="text-lg font-semibold tracking-tight">Kalmio</span>
+    <div className="flex min-h-screen bg-background text-foreground">
+      <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-border bg-sidebar max-sm:hidden">
+        <div className="flex h-[76px] items-center gap-3 border-b border-sidebar-border px-6">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-lg font-semibold text-primary-foreground shadow-sm">k</span>
+          <div>
+            <span className="block text-base font-semibold tracking-tight">kalmio</span>
+            <span className="block text-[11px] text-muted-foreground">Your calm workspace</span>
+          </div>
         </div>
-        <nav className="flex-1 space-y-1 p-3">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="block rounded-lg px-3 py-2 text-sm font-medium text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-900"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="border-t border-neutral-200 p-4">
-          <p className="truncate text-sm font-medium">{user.name}</p>
-          <p className="truncate text-xs text-neutral-500">{user.email}</p>
+        <p className="px-6 pb-2 pt-6 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Workspace</p>
+        <AppNavigation />
+        <div className="m-3 rounded-2xl border border-sidebar-border bg-card/70 p-3">
+          <div className="flex items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-secondary-foreground">
+              {(user.name ?? user.email ?? "U").slice(0, 1).toUpperCase()}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-medium">{user.name}</p>
+              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+            </div>
+          </div>
           <form action={async () => { "use server"; await signOut(); }}>
-            <button className="mt-2 text-xs font-medium text-neutral-500 underline hover:text-neutral-900">
+            <button className="mt-3 w-full rounded-lg px-2 py-1.5 text-left text-xs font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground">
               Log out
             </button>
           </form>
         </div>
       </aside>
-      <main className="flex-1 p-8">{children}</main>
+      <div className="min-w-0 flex-1">
+        <header className="flex h-[76px] items-center justify-between border-b border-border bg-background/85 px-5 backdrop-blur sm:px-8">
+          <div className="sm:hidden">
+            <span className="font-semibold tracking-tight">kalmio</span>
+          </div>
+          <p className="hidden text-sm text-muted-foreground sm:block">A little more clarity, every day.</p>
+          <div className="ml-auto flex items-center gap-3">
+            <span className="hidden text-xs text-muted-foreground sm:inline">Your workspace</span>
+            <ThemeToggle />
+          </div>
+        </header>
+        <div className="border-b border-border sm:hidden">
+          <AppNavigation mobile />
+        </div>
+        <main className="mx-auto w-full max-w-[1440px] p-5 sm:p-8 lg:p-10">{children}</main>
+      </div>
       <Toaster richColors position="top-right" />
     </div>
   );
@@ -61,8 +72,8 @@ async function AuthenticatedAppLayout({ children }: { children: React.ReactNode 
 
 function AppLoading() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-neutral-50">
-      <p className="text-sm text-neutral-500">Loading your workspace…</p>
+    <div className="flex min-h-screen items-center justify-center bg-background">
+      <p className="text-sm text-muted-foreground">Loading your workspace…</p>
     </div>
   );
 }

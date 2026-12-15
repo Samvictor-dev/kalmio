@@ -23,7 +23,7 @@ const features = [
 
 export default function LandingPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#faf9f6] text-[#18241f]">
+    <main className="landing-page min-h-screen overflow-hidden bg-[#faf9f6] text-[#18241f]">
       <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-10 lg:px-12">
         <Link href="/" className="flex items-center gap-2.5" aria-label="Kalmio home">
           <span className="flex size-9 items-center justify-center rounded-xl bg-[#183d32] text-lg font-semibold text-white">
