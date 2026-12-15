@@ -8,6 +8,7 @@ import { useTransition, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
+import { BrandLink } from "@/components/brand-link";
 
 
 export default function LoginPage() {
@@ -24,6 +25,7 @@ export default function LoginPage() {
         <ThemeToggle />
       </div>
       <div className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-8 shadow-sm">
+        <BrandLink />
         <h1 className="text-2xl font-semibold tracking-tight">Welcome back</h1>
         <p className="mt-1 text-sm text-neutral-500">Log in to your Kalmio workspace.</p>
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ThemeToggle } from "@/components/theme-toggle";
+import { LandingNavigation } from "@/components/landing-navigation";
 
 const features = [
   {
@@ -24,37 +24,9 @@ const features = [
 
 export default function LandingPage() {
   return (
-    <main className="landing-page min-h-screen overflow-hidden bg-[#faf9f6] text-[#18241f]">
-      <header className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 sm:px-10 lg:px-12">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Kalmio home">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-[#183d32] text-lg font-semibold text-white">
-            k
-          </span>
-          <span className="text-xl font-semibold tracking-tight">kalmio</span>
-        </Link>
-        <nav className="flex items-center gap-3 sm:gap-8" aria-label="Main navigation">
-          <ThemeToggle />
-          <Link
-            href="#features"
-            className="hidden text-sm font-medium text-[#68736d] transition hover:text-[#18241f] sm:inline"
-          >
-            What you can manage
-          </Link>
-          <Link
-            href="/login"
-            className="rounded-full px-4 py-2.5 text-sm font-semibold transition hover:bg-[#efeee9]"
-          >
-            Log in
-          </Link>
-          <Link
-            href="/signup"
-            className="rounded-full bg-[#183d32] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#245543]"
-          >
-            Get started
-          </Link>
-        </nav>
-      </header>
-
+    <>
+      <LandingNavigation />
+      <main className="landing-page min-h-screen overflow-x-clip bg-[#faf9f6] text-[#18241f]">
       <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-12 sm:px-10 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_0.95fr] lg:gap-16 lg:px-12 lg:pb-32 lg:pt-24">
         <div className="relative z-10">
           <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#dce6df] bg-white/70 px-3.5 py-2 text-xs font-semibold tracking-wide text-[#37644f]">
@@ -190,6 +162,7 @@ export default function LandingPage() {
         <Link href="/" className="font-semibold tracking-tight text-[#526258]">kalmio</Link>
         <p>Thoughtful project management for teams that care about the details.</p>
       </footer>
-    </main>
+      </main>
+    </>
   );
 }

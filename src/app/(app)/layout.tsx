@@ -5,6 +5,7 @@ import { signOut } from "@/server/auth";
 import { Toaster } from "sonner";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { AppNavigation } from "@/components/app-navigation";
+import { KalmioMark } from "@/components/kalmio-mark";
 
 // This protected segment performs request-time session checks and may redirect.
 export const instant = false;
@@ -24,7 +25,7 @@ async function AuthenticatedAppLayout({ children }: { children: React.ReactNode 
     <div className="flex min-h-screen bg-background text-foreground">
       <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-border bg-sidebar max-sm:hidden">
         <div className="flex h-[76px] items-center gap-3 border-b border-sidebar-border px-6">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-lg font-semibold text-primary-foreground shadow-sm">k</span>
+          <KalmioMark className="size-9 shrink-0 drop-shadow-sm" />
           <div>
             <span className="block text-base font-semibold tracking-tight">kalmio</span>
             <span className="block text-[11px] text-muted-foreground">Your calm workspace</span>
@@ -52,7 +53,10 @@ async function AuthenticatedAppLayout({ children }: { children: React.ReactNode 
       <div className="min-w-0 flex-1">
         <header className="flex h-[76px] items-center justify-between border-b border-border bg-background/85 px-5 backdrop-blur sm:px-8">
           <div className="sm:hidden">
-            <span className="font-semibold tracking-tight">kalmio</span>
+            <span className="flex items-center gap-2 font-semibold tracking-tight">
+              <KalmioMark className="size-7 shrink-0" />
+              kalmio
+            </span>
           </div>
           <p className="hidden text-sm text-muted-foreground sm:block">A little more clarity, every day.</p>
           <div className="ml-auto flex items-center gap-3">
