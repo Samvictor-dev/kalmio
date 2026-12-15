@@ -48,8 +48,8 @@ export async function deleteProject(id: string): Promise<ActionResult> {
     await service.deleteProject(orgId, id);
     revalidatePath("/projects");
     return { ok: true, data: null };
-  } catch {
-    return { ok: false, error: "Something went wrong" };
+  } catch (e) {
+    return { ok: false, error: err(e) };
   }
 }
 
@@ -75,7 +75,7 @@ export async function updatePhase(
 ): Promise<ActionResult> {
   try {
     const { orgId } = await requireOwner();
-    await service.updatePhase(orgId, phaseId, phaseSchema.parse(input));
+    await service.updatePhase(orgId, phaseId, projectId, phaseSchema.parse(input));
     revalidatePath(`/projects/${projectId}`);
     return { ok: true, data: null };
   } catch (e) {
@@ -89,11 +89,11 @@ export async function deletePhase(
 ): Promise<ActionResult> {
   try {
     const { orgId } = await requireOwner();
-    await service.deletePhase(orgId, phaseId);
+    await service.deletePhase(orgId, phaseId, projectId);
     revalidatePath(`/projects/${projectId}`);
     return { ok: true, data: null };
-  } catch {
-    return { ok: false, error: "Something went wrong" };
+  } catch (e) {
+    return { ok: false, error: err(e) };
   }
 }
 

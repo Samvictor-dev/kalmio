@@ -5,15 +5,15 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { assignStaff } from "@/server/actions/project-actions";
 
-export function AssignStaff({ projectId, available }: { projectId: string; available: { id: string; name: string }[] }) {
+export function AssignStaff({ projectId, staff, assignedIds }: { projectId: string; staff: { id: string; name: string }[]; assignedIds: string[] }) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(assignedIds);
   const [pending, startTransition] = useTransition();
   const router = useRouter();
 
   return (
     <>
-      <button onClick={() => setOpen(true)}
+      <button type="button" onClick={() => { setSelected(assignedIds); setOpen(true); }}
         className="rounded-lg border border-neutral-300 px-3 py-1.5 text-xs font-medium transition hover:bg-neutral-100">
         Assign staff
       </button>
@@ -23,7 +23,7 @@ export function AssignStaff({ projectId, available }: { projectId: string; avail
           <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
             <h2 className="text-lg font-semibold">Assign staff</h2>
             <div className="mt-4 max-h-56 space-y-2 overflow-y-auto">
-              {available.map((s) => (
+              {staff.map((s) => (
                 <label key={s.id} className="flex items-center gap-2 text-sm">
                   <input
                     type="checkbox"
@@ -41,11 +41,11 @@ export function AssignStaff({ projectId, available }: { projectId: string; avail
                 Cancel
               </button>
               <button
-                disabled={pending || selected.length === 0}
+                disabled={pending}
                 onClick={() =>
                   startTransition(async () => {
                     const res = await assignStaff(projectId, selected);
-                    if (res.ok) { toast.success("Staff assigned"); setOpen(false); router.refresh(); }
+                    if (res.ok) { toast.success("Project assignments saved"); setOpen(false); router.refresh(); }
                     else toast.error(res.error ?? "Failed");
                   })
                 }

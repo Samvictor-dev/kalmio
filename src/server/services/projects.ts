@@ -1,9 +1,12 @@
 import { prisma } from "@/server/db";
 import type { ProjectInput, PhaseInput } from "@/lib/validations/project";
 
-export async function listProjects(orgId: string, status?: string) {
+export async function listProjects(
+  orgId: string,
+  status?: "PLANNED" | "IN_PROGRESS" | "ON_HOLD" | "COMPLETED",
+) {
   return prisma.project.findMany({
-    where: { orgId, ...(status ? { status: status as any } : {}) },
+    where: { orgId, ...(status ? { status } : {}) },
     orderBy: { createdAt: "desc" },
     include: {
       phases: { select: { id: true, status: true } },
@@ -56,7 +59,8 @@ export async function updateProject(
 }
 
 export async function deleteProject(orgId: string, id: string) {
-  await prisma.project.deleteMany({ where: { id, orgId } });
+  const result = await prisma.project.deleteMany({ where: { id, orgId } });
+  if (result.count === 0) throw new Error("Project not found");
 }
 
 export async function createPhase(
@@ -84,10 +88,11 @@ export async function createPhase(
 export async function updatePhase(
   orgId: string,
   phaseId: string,
+  projectId: string,
   data: PhaseInput,
 ) {
   const phase = await prisma.phase.findFirst({
-    where: { id: phaseId, project: { orgId } },
+    where: { id: phaseId, projectId, project: { orgId } },
   });
   if (!phase) throw new Error("Phase not found");
   const { startDate, endDate, ...rest } = data;
@@ -97,10 +102,11 @@ export async function updatePhase(
   });
 }
 
-export async function deletePhase(orgId: string, phaseId: string) {
-  await prisma.phase.deleteMany({
-    where: { id: phaseId, project: { orgId } },
+export async function deletePhase(orgId: string, phaseId: string, projectId: string) {
+  const result = await prisma.phase.deleteMany({
+    where: { id: phaseId, projectId, project: { orgId } },
   });
+  if (result.count === 0) throw new Error("Phase not found");
 }
 
 export async function assignStaff(
@@ -109,14 +115,21 @@ export async function assignStaff(
   staffIds: string[],
 ) {
   await assertProjectOwnership(orgId, projectId);
-  // ensure all staff belong to this org
+  const uniqueStaffIds = [...new Set(staffIds)];
   const count = await prisma.staff.count({
-    where: { orgId, id: { in: staffIds } },
+    where: { orgId, id: { in: uniqueStaffIds } },
   });
-  if (count !== staffIds.length) throw new Error("Invalid staff selection");
-  await prisma.projectStaff.createMany({
-    data: staffIds.map((staffId) => ({ projectId, staffId })),
-    skipDuplicates: true,
+  if (count !== uniqueStaffIds.length) throw new Error("Invalid staff selection");
+  await prisma.$transaction(async (tx) => {
+    await tx.projectStaff.deleteMany({
+      where: { projectId, ...(uniqueStaffIds.length ? { staffId: { notIn: uniqueStaffIds } } : {}) },
+    });
+    if (uniqueStaffIds.length) {
+      await tx.projectStaff.createMany({
+        data: uniqueStaffIds.map((staffId) => ({ projectId, staffId })),
+        skipDuplicates: true,
+      });
+    }
   });
 }
 

@@ -17,6 +17,14 @@ export async function listStaff(orgId: string, query?: string) {
   });
 }
 
+export async function listStaffForAssignment(orgId: string) {
+  return prisma.staff.findMany({
+    where: { orgId },
+    orderBy: { name: "asc" },
+    select: { id: true, name: true },
+  });
+}
+
 export async function createStaff(orgId: string, data: StaffInput) {
   const { departmentId, phone, ...rest } = data;
   try {
