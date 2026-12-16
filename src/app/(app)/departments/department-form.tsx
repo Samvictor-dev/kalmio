@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { departmentSchema, type DepartmentInput } from "@/lib/validations/department";
 import { createDepartment, updateDepartment, deleteDepartment } from "@/server/actions/department-actions";
+import { FormField, inputClassName } from "@/components/ui/form-field";
 
 type Dept = { id: string; name: string; description: string | null };
 
@@ -53,10 +54,13 @@ export function DepartmentForm({ existing }: { existing?: Dept }) {
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setOpen(false)}>
           <div
-            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="department-dialog-title"
+            className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-lg font-semibold">{isEdit ? "Edit department" : "New department"}</h2>
+            <h2 id="department-dialog-title" className="text-lg font-semibold">{isEdit ? "Edit department" : "New department"}</h2>
 
             <form
               className="mt-4 space-y-4"
@@ -67,15 +71,12 @@ export function DepartmentForm({ existing }: { existing?: Dept }) {
                 )
               )}
             >
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium">Name</span>
-                <input {...register("name")} className={inputCls} placeholder="Engineering" autoFocus />
-                {errors.name && <span className="mt-1 block text-xs text-red-600">{errors.name.message}</span>}
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium">Description (optional)</span>
-                <textarea {...register("description")} rows={3} className={inputCls} />
-              </label>
+              <FormField label="Name" error={errors.name?.message}>
+                <input {...register("name")} className={inputClassName} placeholder="Engineering" autoFocus />
+              </FormField>
+              <FormField label="Description (optional)">
+                <textarea {...register("description")} rows={3} className={inputClassName} />
+              </FormField>
 
               <div className="flex items-center justify-end gap-2 pt-2">
                 {isEdit && (
@@ -86,12 +87,12 @@ export function DepartmentForm({ existing }: { existing?: Dept }) {
                       if (!confirm(`Delete "${existing!.name}"? Staff in this department will be unassigned.`)) return;
                       run(() => deleteDepartment(existing!.id), "Department deleted");
                     }}
-                    className="mr-auto text-sm font-medium text-red-600 hover:underline"
+                    className="mr-auto text-sm font-medium text-destructive hover:underline"
                   >
                     Delete
                   </button>
                 )}
-                <button type="button" onClick={() => setOpen(false)} className="rounded-lg px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                <button type="button" onClick={() => setOpen(false)} className="rounded-lg px-4 py-2 text-sm text-muted-foreground hover:bg-muted">
                   Cancel
                 </button>
                 <button
@@ -108,6 +109,3 @@ export function DepartmentForm({ existing }: { existing?: Dept }) {
     </>
   );
 }
-
-const inputCls =
-  "w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none transition focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10";

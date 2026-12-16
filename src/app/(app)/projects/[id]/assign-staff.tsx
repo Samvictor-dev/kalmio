@@ -20,8 +20,8 @@ export function AssignStaff({ projectId, staff, assignedIds }: { projectId: stri
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <h2 className="text-lg font-semibold">Assign staff</h2>
+          <div role="dialog" aria-modal="true" aria-labelledby="assign-staff-dialog-title" className="w-full max-w-sm rounded-2xl border border-border bg-card p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <h2 id="assign-staff-dialog-title" className="text-lg font-semibold">Assign staff</h2>
             <div className="mt-4 max-h-56 space-y-2 overflow-y-auto">
               {staff.map((s) => (
                 <label key={s.id} className="flex items-center gap-2 text-sm">
@@ -37,7 +37,7 @@ export function AssignStaff({ projectId, staff, assignedIds }: { projectId: stri
               ))}
             </div>
             <div className="mt-4 flex justify-end gap-2">
-              <button onClick={() => setOpen(false)} className="rounded-lg px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+              <button onClick={() => setOpen(false)} className="rounded-lg px-4 py-2 text-sm text-muted-foreground hover:bg-muted">
                 Cancel
               </button>
               <button

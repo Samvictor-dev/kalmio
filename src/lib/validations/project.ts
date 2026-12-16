@@ -34,3 +34,5 @@ export const phaseSchema = z
 
 export type ProjectInput = z.infer<typeof projectSchema>;
 export type PhaseInput = z.infer<typeof phaseSchema>;
+export type ProjectFormValues = z.input<typeof projectSchema>;
+export type PhaseFormValues = z.input<typeof phaseSchema>;

@@ -1,6 +1,8 @@
 import { signOut } from "@/server/auth";
 import { getSuperAdminOrRedirect } from "@/server/session";
 
+export const instant = false;
+
 export default async function SuperAdminHome() {
   const admin = await getSuperAdminOrRedirect();
 

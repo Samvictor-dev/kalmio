@@ -7,6 +7,7 @@ import {
   Building03Icon,
   DashboardSquare01Icon,
   Folder01Icon,
+  Settings01Icon,
   UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 
@@ -15,6 +16,7 @@ const links = [
   { href: "/projects", label: "Projects", icon: Folder01Icon },
   { href: "/staff", label: "Team", icon: UserGroupIcon },
   { href: "/departments", label: "Departments", icon: Building03Icon },
+  { href: "/settings", label: "Settings", icon: Settings01Icon },
 ];
 
 export function AppNavigation({ mobile = false }: { mobile?: boolean }) {

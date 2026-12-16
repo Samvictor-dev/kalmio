@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { staffSchema, type StaffInput } from "@/lib/validations/staff";
 import { createStaff, updateStaff, deleteStaff } from "@/server/actions/staff-actions";
+import { FormField, inputClassName } from "@/components/ui/form-field";
 
 type Existing = StaffInput & { id: string };
 type Dept = { id: string; name: string };
@@ -43,42 +44,34 @@ export function StaffForm({ departments, existing }: { departments: Dept[]; exis
 
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setOpen(false)}>
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
-            <h2 className="text-lg font-semibold">{isEdit ? "Edit staff" : "Add staff"}</h2>
+          <div role="dialog" aria-modal="true" aria-labelledby="staff-dialog-title" className="w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-xl" onClick={(e) => e.stopPropagation()}>
+            <h2 id="staff-dialog-title" className="text-lg font-semibold">{isEdit ? "Edit staff" : "Add staff"}</h2>
 
             <form className="mt-4 space-y-4"
               onSubmit={handleSubmit((data) =>
                 run(() => (isEdit ? updateStaff(existing!.id, data) : createStaff(data)),
                   isEdit ? "Staff updated" : "Staff added"))}>
 
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium">Full name</span>
-                <input {...register("name")} className={inputCls} autoFocus />
-                {errors.name && <span className="mt-1 block text-xs text-red-600">{errors.name.message}</span>}
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium">Email</span>
-                <input {...register("email")} type="email" className={inputCls} />
-                {errors.email && <span className="mt-1 block text-xs text-red-600">{errors.email.message}</span>}
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium">Job title</span>
-                <input {...register("role")} className={inputCls} placeholder="Backend Developer" />
-                {errors.role && <span className="mt-1 block text-xs text-red-600">{errors.role.message}</span>}
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium">Phone (optional)</span>
-                <input {...register("phone")} className={inputCls} />
-              </label>
-              <label className="block">
-                <span className="mb-1 block text-sm font-medium">Department</span>
-                <select {...register("departmentId")} className={inputCls} defaultValue="">
+              <FormField label="Full name" error={errors.name?.message}>
+                <input {...register("name")} className={inputClassName} autoFocus />
+              </FormField>
+              <FormField label="Email" error={errors.email?.message}>
+                <input {...register("email")} type="email" className={inputClassName} />
+              </FormField>
+              <FormField label="Job title" error={errors.role?.message}>
+                <input {...register("role")} className={inputClassName} placeholder="Backend Developer" />
+              </FormField>
+              <FormField label="Phone (optional)">
+                <input {...register("phone")} className={inputClassName} />
+              </FormField>
+              <FormField label="Department">
+                <select {...register("departmentId")} className={inputClassName} defaultValue="">
                   <option value="">— None —</option>
                   {departments.map((d) => (
                     <option key={d.id} value={d.id}>{d.name}</option>
                   ))}
                 </select>
-              </label>
+              </FormField>
 
               <div className="flex items-center justify-end gap-2 pt-2">
                 {isEdit && (
@@ -87,12 +80,12 @@ export function StaffForm({ departments, existing }: { departments: Dept[]; exis
                       if (!confirm(`Delete "${existing!.name}"?`)) return;
                       run(() => deleteStaff(existing!.id), "Staff deleted");
                     }}
-                    className="mr-auto text-sm font-medium text-red-600 hover:underline">
+                    className="mr-auto text-sm font-medium text-destructive hover:underline">
                     Delete
                   </button>
                 )}
                 <button type="button" onClick={() => setOpen(false)}
-                  className="rounded-lg px-4 py-2 text-sm text-neutral-600 hover:bg-neutral-100">
+                  className="rounded-lg px-4 py-2 text-sm text-muted-foreground hover:bg-muted">
                   Cancel
                 </button>
                 <button disabled={pending}
@@ -107,6 +100,3 @@ export function StaffForm({ departments, existing }: { departments: Dept[]; exis
     </>
   );
 }
-
-const inputCls =
-  "w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none transition focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/10";
