@@ -27,7 +27,7 @@ async function AuthenticatedAppLayout({ children }: { children: React.ReactNode 
         <div className="flex h-[76px] items-center gap-3 border-b border-sidebar-border px-6">
           <KalmioMark className="size-9 shrink-0 drop-shadow-sm" />
           <div>
-            <span className="block text-base font-semibold tracking-tight">kalmio</span>
+            <span className="block text-base font-semibold tracking-tight">Kalmio</span>
             <span className="block text-[11px] text-muted-foreground">Your calm workspace</span>
           </div>
         </div>

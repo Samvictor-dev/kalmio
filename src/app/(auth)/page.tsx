@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -219,11 +220,16 @@ export default function LandingPage() {
             </Link>
           </div>
           <div
-            role="img"
-            aria-label="Teammates sharing ideas around a table"
-            className="relative min-h-[340px] overflow-hidden rounded-[2rem] bg-secondary bg-cover bg-center sm:min-h-[440px]"
-            style={{ backgroundImage: "url('/people-collaborating.webp')" }}
+            className="relative h-[340px] overflow-hidden rounded-[2rem] bg-secondary sm:h-[440px]"
           >
+            <Image
+              src="/people-collaborating.webp"
+              alt="Teammates sharing ideas around a table"
+              fill
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              className="object-cover"
+              priority
+            />
             <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
             <div className="absolute bottom-5 left-5 rounded-2xl border border-white/20 bg-white/90 px-4 py-3 shadow-lg backdrop-blur sm:bottom-6 sm:left-6">
               <p className="text-xs font-semibold text-[#183d32]">Better, together</p>
@@ -248,7 +254,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-6 text-xs text-[#8b948d] sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-12">
-        <Link href="/" className="font-semibold tracking-tight text-[#526258]">kalmio</Link>
+        <Link href="/" className="font-semibold tracking-tight text-[#526258]">Kalmio by Sam Victor</Link>
         <p>Thoughtful project management for teams that care about the details.</p>
         <a href="https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg" className="transition hover:text-foreground">
           Photo by Annie Spratt / Unsplash
