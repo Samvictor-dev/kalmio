@@ -32,7 +32,7 @@ export function FeatureSection() {
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
         <div className="mb-10 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#718a72]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
               One workspace, all together
             </p>
             <h2 className="mt-3 max-w-lg text-3xl font-medium tracking-[-0.04em] sm:text-4xl">
@@ -49,7 +49,7 @@ export function FeatureSection() {
               key={feature.title}
               className="rounded-2xl border border-[#e9eae4] bg-white p-6 sm:p-7"
             >
-              <span className="flex size-11 items-center justify-center rounded-2xl bg-[#e9f0e7] text-[#315d48]">
+              <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-primary">
                 <HugeiconsIcon
                   icon={feature.icon}
                   size={23}

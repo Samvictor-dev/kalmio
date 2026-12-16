@@ -137,6 +137,11 @@
 }
 
 /* Bridge the existing utility based screens onto the shared theme tokens. */
+.landing-page {
+  --landing-preview-glow-sage: #e6ecdf;
+  --landing-preview-glow-sand: #efe5d9;
+}
+
 .dark .bg-white { background-color: var(--card); }
 .dark .bg-neutral-50 { background-color: var(--background); }
 .dark .bg-neutral-100 { background-color: var(--muted); }
@@ -163,7 +168,12 @@
 .dark .bg-amber-50 { background-color: oklch(0.32 0.055 75); }
 .dark .text-amber-700 { color: oklch(0.83 0.11 85); }
 .dark .text-red-600 { color: var(--destructive); }
-.dark .landing-page { background: var(--background); color: var(--foreground); }
+.dark .landing-page {
+  --landing-preview-glow-sage: oklch(0.42 0.08 145);
+  --landing-preview-glow-sand: oklch(0.44 0.06 80);
+  background: var(--background);
+  color: var(--foreground);
+}
 .dark .landing-page .bg-white,
 .dark .landing-page .bg-white\/70,
 .dark .landing-page .bg-white\/60,
