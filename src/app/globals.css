@@ -142,6 +142,116 @@
   --landing-preview-glow-sand: #efe5d9;
 }
 
+@keyframes landing-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-preview-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes landing-preview-glow {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.landing-enter {
+  animation: landing-enter 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.landing-enter-delay-1 { animation-delay: 90ms; }
+.landing-enter-delay-2 { animation-delay: 170ms; }
+.landing-enter-delay-3 { animation-delay: 250ms; }
+.landing-enter-delay-4 { animation-delay: 330ms; }
+
+.landing-preview-float {
+  animation: landing-preview-float 8s ease-in-out 700ms infinite;
+}
+
+.landing-preview-glow {
+  animation: landing-preview-glow 9s ease-in-out infinite;
+}
+
+.landing-preview-glow-delay {
+  animation-delay: -4.5s;
+}
+
+@keyframes landing-section-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .landing-reveal {
+    animation: landing-section-reveal 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+
+  .landing-reveal-delay-1 {
+    animation-delay: 100ms;
+  }
+}
+
+.landing-team-photo {
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .landing-team-image:hover .landing-team-photo {
+    transform: scale(1.06);
+  }
+}
+
+.landing-card-lift {
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 450ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .landing-card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px color-mix(in oklab, var(--foreground) 9%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-enter,
+  .landing-preview-float,
+  .landing-preview-glow,
+  .landing-reveal {
+    animation: none;
+  }
+
+  .landing-card-lift,
+  .landing-team-photo {
+    transition: none;
+  }
+}
+
 .dark .bg-white { background-color: var(--card); }
 .dark .bg-neutral-50 { background-color: var(--background); }
 .dark .bg-neutral-100 { background-color: var(--muted); }

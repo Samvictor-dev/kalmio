@@ -27,7 +27,7 @@ export function WorkflowSection() {
   return (
     <section id="how-it-works" className="bg-background">
       <div className="mx-auto max-w-7xl px-6 py-20 sm:px-10 sm:py-24 lg:px-12">
-        <div className="mx-auto max-w-2xl text-center">
+        <div className="landing-reveal mx-auto max-w-2xl text-center">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             A simpler rhythm
           </p>
@@ -38,11 +38,11 @@ export function WorkflowSection() {
             Give everyone a shared view of what matters, who is involved, and what comes next.
           </p>
         </div>
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
+        <div className="landing-reveal mt-12 grid gap-4 md:grid-cols-3">
           {workflowSteps.map((step) => (
             <article
               key={step.title}
-              className="rounded-3xl border border-border bg-card p-6 sm:p-7"
+              className="landing-card-lift rounded-3xl border border-border bg-card p-6 sm:p-7"
             >
               <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-primary">
                 <HugeiconsIcon

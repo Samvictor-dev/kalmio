@@ -30,7 +30,7 @@ export function FeatureSection() {
   return (
     <section id="features" className="border-t border-[#e9e9e2] bg-white/60">
       <div className="mx-auto max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
-        <div className="mb-10 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+        <div className="landing-reveal mb-10 flex flex-col gap-3 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
               One workspace, all together
@@ -43,11 +43,11 @@ export function FeatureSection() {
             A simple home for the moving parts of your organisation — without adding more noise.
           </p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="landing-reveal grid gap-4 md:grid-cols-3">
           {features.map((feature) => (
             <article
               key={feature.title}
-              className="rounded-2xl border border-[#e9eae4] bg-white p-6 sm:p-7"
+              className="landing-card-lift rounded-2xl border border-[#e9eae4] bg-white p-6 sm:p-7"
             >
               <span className="flex size-11 items-center justify-center rounded-2xl bg-secondary text-primary">
                 <HugeiconsIcon

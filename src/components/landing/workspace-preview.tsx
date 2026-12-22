@@ -33,9 +33,9 @@ const previewProjects = [
 
 export function WorkspacePreview() {
   return (
-    <div className="relative mx-auto w-full max-w-[570px] lg:mr-0">
-      <div className="absolute -right-8 -top-10 size-44 rounded-full bg-[var(--landing-preview-glow-sage)] blur-3xl sm:-right-12 sm:-top-14 sm:size-64" />
-      <div className="absolute -bottom-12 -left-10 size-40 rounded-full bg-[var(--landing-preview-glow-sand)] blur-3xl sm:size-56" />
+    <div className="landing-preview-float relative mx-auto w-full max-w-[570px] lg:mr-0">
+      <div className="landing-preview-glow absolute -right-8 -top-10 size-44 rounded-full bg-[var(--landing-preview-glow-sage)] blur-3xl sm:-right-12 sm:-top-14 sm:size-64" />
+      <div className="landing-preview-glow landing-preview-glow-delay absolute -bottom-12 -left-10 size-40 rounded-full bg-[var(--landing-preview-glow-sand)] blur-3xl sm:size-56" />
       <div className="relative rotate-[-1.5deg] rounded-[26px] border border-[#e7e8e1] bg-white p-3 shadow-[0_28px_90px_rgba(44,59,48,0.12)] sm:p-5">
         <div className="flex items-center justify-between border-b border-[#eff0eb] px-2 pb-4 sm:px-3">
           <div>

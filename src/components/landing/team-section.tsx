@@ -17,13 +17,13 @@ export function TeamSection() {
     <section className="border-y border-border bg-card/60">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
 
-        <div className="relative h-[340px] overflow-hidden rounded-[2rem] bg-secondary sm:h-[440px]">
+        <div className="landing-reveal landing-team-image relative h-[340px] overflow-hidden rounded-[2rem] bg-secondary sm:h-[440px]">
           <Image
             src="/people-collaborating.webp"
             alt="Teammates sharing ideas around a table"
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
+            className="landing-team-photo object-cover"
             priority
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
@@ -33,7 +33,7 @@ export function TeamSection() {
           </div>
         </div>
 
-        <div className="max-w-xl">
+        <div className="landing-reveal landing-reveal-delay-1 max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             A workspace for real people
           </p>

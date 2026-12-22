@@ -16,7 +16,7 @@ export function PresentationSection() {
   return (
     <section className="border-y border-border bg-card/60">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
-        <div className="max-w-xl">
+        <div className="landing-reveal max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             Progress, made visible
           </p>
@@ -56,7 +56,7 @@ export function PresentationSection() {
 
         <div
           aria-label="Example project phase progress"
-          className="rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-7"
+          className="landing-reveal landing-reveal-delay-1 rounded-3xl border border-border bg-card p-5 shadow-sm sm:p-7"
         >
           <div className="flex items-start justify-between gap-4 border-b border-border pb-5">
             <div>

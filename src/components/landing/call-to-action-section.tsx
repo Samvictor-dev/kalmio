@@ -5,7 +5,7 @@ import { Target01Icon } from "@hugeicons/core-free-icons";
 export function CallToActionSection() {
   return (
     <section className="px-6 py-16 sm:px-10 sm:py-20 lg:px-12">
-      <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 rounded-[2rem] bg-primary px-7 py-9 text-primary-foreground sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:px-14">
+      <div className="landing-reveal mx-auto flex max-w-7xl flex-col items-start justify-between gap-7 rounded-[2rem] bg-primary px-7 py-9 text-primary-foreground sm:px-10 sm:py-12 lg:flex-row lg:items-center lg:px-14">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] opacity-75">
             Start with a clearer view
