@@ -25,9 +25,11 @@ export const authConfig = {
     },
     session({ session, token }) {
       session.user.id = token.userId as string;
-      session.user.orgId = token.orgId;
-      session.user.role = token.role;
-      session.user.principalType = token.principalType ?? "user";
+      session.user.orgId = typeof token.orgId === "string" ? token.orgId : undefined;
+      session.user.role =
+        token.role === "OWNER" || token.role === "MEMBER" ? token.role : undefined;
+      session.user.principalType =
+        token.principalType === "superadmin" ? "superadmin" : "user";
       return session;
     },
   },
