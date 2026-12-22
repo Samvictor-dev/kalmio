@@ -16,6 +16,23 @@ export function TeamSection() {
   return (
     <section className="border-y border-border bg-card/60">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-12">
+
+        <div className="relative h-[340px] overflow-hidden rounded-[2rem] bg-secondary sm:h-[440px]">
+          <Image
+            src="/people-collaborating.webp"
+            alt="Teammates sharing ideas around a table"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+          <div className="absolute bottom-5 left-5 rounded-2xl border border-white/20 bg-white/90 px-4 py-3 shadow-lg backdrop-blur sm:bottom-6 sm:left-6">
+            <p className="text-xs font-semibold text-[#183d32]">Better, together</p>
+            <p className="mt-0.5 text-[11px] text-[#68736d]">One team, one shared direction.</p>
+          </div>
+        </div>
+
         <div className="max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">
             A workspace for real people
@@ -49,21 +66,7 @@ export function TeamSection() {
             <HugeiconsIcon icon={WorkflowCircle01Icon} size={18} aria-hidden="true" />
           </Link>
         </div>
-        <div className="relative h-[340px] overflow-hidden rounded-[2rem] bg-secondary sm:h-[440px]">
-          <Image
-            src="/people-collaborating.webp"
-            alt="Teammates sharing ideas around a table"
-            fill
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
-          <div className="absolute bottom-5 left-5 rounded-2xl border border-white/20 bg-white/90 px-4 py-3 shadow-lg backdrop-blur sm:bottom-6 sm:left-6">
-            <p className="text-xs font-semibold text-[#183d32]">Better, together</p>
-            <p className="mt-0.5 text-[11px] text-[#68736d]">One team, one shared direction.</p>
-          </div>
-        </div>
+
       </div>
     </section>
   );

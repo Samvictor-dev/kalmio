@@ -5,6 +5,7 @@ import { LandingFooter } from "@/components/landing/landing-footer";
 import { LandingHero } from "@/components/landing/landing-hero";
 import { TeamSection } from "@/components/landing/team-section";
 import { WorkflowSection } from "@/components/landing/workflow-section";
+import { PresentationSection } from "@/components/landing/presentation-section";
 
 export default function LandingPage() {
   return (
@@ -13,8 +14,9 @@ export default function LandingPage() {
       <main className="landing-page min-h-screen overflow-x-clip bg-background text-foreground">
         <LandingHero />
         <FeatureSection />
-        <WorkflowSection />
         <TeamSection />
+        <WorkflowSection />
+        <PresentationSection />
         <CallToActionSection />
         <LandingFooter />
       </main>
