@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
 import { PageHeading } from "@/components/page-heading";
 import { Card, CardHeader } from "@/components/ui/card";
+import { signOut } from "@/server/auth";
 import { getSessionOrRedirect } from "@/server/session";
 import { prisma } from "@/server/db";
+import { SignOutConfirmation } from "./sign-out-confirmation";
 
 export const instant = false;
 
@@ -14,6 +16,11 @@ export default async function SettingsPage() {
   });
 
   if (!organisation) notFound();
+
+  async function signOutAction() {
+    "use server";
+    await signOut();
+  }
 
   return (
     <div className="space-y-6">
@@ -38,6 +45,12 @@ export default async function SettingsPage() {
               value={user.role === "OWNER" ? "Owner" : "Member"}
             />
           </dl>
+          <div className="border-t border-border p-5">
+            <p className="mb-3 text-sm text-muted-foreground">
+              Sign out of your account on this device.
+            </p>
+            <SignOutConfirmation action={signOutAction} />
+          </div>
         </Card>
 
         <Card className="overflow-hidden">
