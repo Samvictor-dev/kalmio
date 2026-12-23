@@ -73,7 +73,7 @@ function ConfirmSignOutButton() {
       disabled={pending}
       className="min-h-10 rounded-lg bg-destructive px-4 py-2 text-sm font-medium text-white transition hover:bg-destructive/90 disabled:cursor-not-allowed disabled:opacity-60"
     >
-      {pending ? "Signing out…" : "Log out"}
+      {pending ? "Logging out…" : "Log out"}
     </button>
   );
 }
