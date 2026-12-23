@@ -30,6 +30,26 @@ export default async function SettingsPage() {
       />
 
       <div className="grid gap-5 lg:grid-cols-2">
+
+        <Card className="overflow-hidden">
+          <CardHeader>
+            <h2 className="font-semibold">Workspace</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Organisation details for your team.
+            </p>
+          </CardHeader>
+          <dl className="divide-y divide-border px-5">
+            <SettingDetail label="Organisation" value={organisation.name} />
+            <SettingDetail
+              label="Created"
+              value={new Intl.DateTimeFormat("en", {
+                dateStyle: "long",
+                timeZone: "UTC",
+              }).format(organisation.createdAt)}
+            />
+          </dl>
+        </Card>
+
         <Card className="overflow-hidden">
           <CardHeader>
             <h2 className="font-semibold">Your account</h2>
@@ -52,25 +72,7 @@ export default async function SettingsPage() {
             <SignOutConfirmation action={signOutAction} />
           </div>
         </Card>
-
-        <Card className="overflow-hidden">
-          <CardHeader>
-            <h2 className="font-semibold">Workspace</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Organisation details for your team.
-            </p>
-          </CardHeader>
-          <dl className="divide-y divide-border px-5">
-            <SettingDetail label="Organisation" value={organisation.name} />
-            <SettingDetail
-              label="Created"
-              value={new Intl.DateTimeFormat("en", {
-                dateStyle: "long",
-                timeZone: "UTC",
-              }).format(organisation.createdAt)}
-            />
-          </dl>
-        </Card>
+        
       </div>
     </div>
   );
