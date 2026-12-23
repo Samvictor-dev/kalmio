@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signup } from "@/server/actions/auth-actions";
 import { FormField, inputClassName } from "@/components/ui/form-field";
+import { PasswordField } from "@/components/ui/password-input";
 import { signupSchema, type SignupInput } from "@/lib/validations/auth";
 
 export function SignupForm() {
@@ -48,15 +49,15 @@ export function SignupForm() {
           placeholder="Acme Inc."
         />
       </FormField>
-      <FormField label="Password" error={errors.password?.message}>
-        <input
-          {...register("password")}
-          type="password"
-          autoComplete="new-password"
-          className={inputClassName}
-          placeholder="At least 12 characters"
-        />
-      </FormField>
+      <PasswordField
+        {...register("password")}
+        id="signup-password"
+        label="Password"
+        error={errors.password?.message}
+        autoComplete="new-password"
+        className={inputClassName}
+        placeholder="At least 12 characters"
+      />
 
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 

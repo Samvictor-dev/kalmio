@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { FormField, inputClassName } from "@/components/ui/form-field";
+import { PasswordField } from "@/components/ui/password-input";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth";
 
 export function LoginForm() {
@@ -51,14 +52,14 @@ export function LoginForm() {
       <FormField label="Email" error={errors.email?.message}>
         <input {...register("email")} type="email" autoComplete="email" className={inputClassName} />
       </FormField>
-      <FormField label="Password" error={errors.password?.message}>
-        <input
-          {...register("password")}
-          type="password"
-          autoComplete="current-password"
-          className={inputClassName}
-        />
-      </FormField>
+      <PasswordField
+        {...register("password")}
+        id="login-password"
+        label="Password"
+        error={errors.password?.message}
+        autoComplete="current-password"
+        className={inputClassName}
+      />
 
       {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
