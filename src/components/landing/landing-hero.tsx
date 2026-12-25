@@ -4,7 +4,7 @@ import { WorkspacePreview } from "@/components/landing/workspace-preview";
 
 export function LandingHero() {
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-12 sm:px-10 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_0.95fr] lg:gap-16 lg:px-12 lg:pb-32 lg:pt-24">
+    <section className="landing-reveal mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-12 sm:px-10 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_0.95fr] lg:gap-16 lg:px-12 lg:pb-32 lg:pt-24">
       <div className="relative z-10">
         <p className="landing-enter mb-6 inline-flex items-center gap-2 rounded-full border border-[#dce6df] bg-white/70 px-3.5 py-2 text-xs font-semibold tracking-wide text-[#37644f]">
           <span className="size-1.5 rounded-full bg-[#37644f]" />

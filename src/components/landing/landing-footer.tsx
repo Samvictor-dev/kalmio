@@ -6,7 +6,7 @@ export function LandingFooter() {
       <Link href="/" className="font-semibold tracking-tight text-[#526258]">
         Kalmio by Sam Victor
       </Link>
-      <p>Thoughtful project management for teams that care about the details.</p>
+      <p>Thoughtful project management for teams that care about real progress and speed.</p>
       <a
         href="https://unsplash.com/photos/group-of-people-using-laptop-computer-QckxruozjRg"
         className="transition hover:text-foreground"
