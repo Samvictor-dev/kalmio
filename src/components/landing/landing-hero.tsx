@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { WorkspacePreview } from "@/components/landing/workspace-preview";
 
 export function LandingHero() {
@@ -6,7 +7,7 @@ export function LandingHero() {
     <section className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-12 sm:px-10 sm:pb-28 sm:pt-20 lg:grid-cols-[1fr_0.95fr] lg:gap-16 lg:px-12 lg:pb-32 lg:pt-24">
       <div className="relative z-10">
         <p className="landing-enter mb-6 inline-flex items-center gap-2 rounded-full border border-[#dce6df] bg-white/70 px-3.5 py-2 text-xs font-semibold tracking-wide text-[#37644f]">
-          <span className="size-1.5 rounded-full bg-[#6e9a76]" />
+          <span className="size-1.5 rounded-full bg-[#37644f]" />
           A clearer way to work together
         </p>
         <h1 className="landing-enter landing-enter-delay-1 max-w-2xl text-5xl font-medium leading-[1.08] tracking-[-0.055em] sm:text-6xl lg:text-[4.5rem]">
@@ -30,9 +31,9 @@ export function LandingHero() {
         </div>
         <div className="landing-enter landing-enter-delay-4 mt-12 flex items-center gap-3 text-xs font-medium text-[#77817a]">
           <div className="flex -space-x-2" aria-hidden="true">
-            <span className="flex size-8 items-center justify-center rounded-full border-2 border-[#faf9f6] bg-[#d5e0d1] text-[10px] text-[#32533d]">J</span>
-            <span className="flex size-8 items-center justify-center rounded-full border-2 border-[#faf9f6] bg-[#ead9ca] text-[10px] text-[#785c48]">M</span>
-            <span className="flex size-8 items-center justify-center rounded-full border-2 border-[#faf9f6] bg-[#d9dce9] text-[10px] text-[#4f567a]">A</span>
+            <Image src="/team-avatar-1.jpg" alt="" width={32} height={32} className="size-8 rounded-full border-2 border-[#faf9f6] object-cover" />
+            <Image src="/team-avatar-2.jpg" alt="" width={32} height={32} className="size-8 rounded-full border-2 border-[#faf9f6] object-cover" />
+            <Image src="/team-avatar-3.jpg" alt="" width={32} height={32} className="size-8 rounded-full border-2 border-[#faf9f6] object-cover" />
           </div>
           Made for the people doing the work
         </div>
